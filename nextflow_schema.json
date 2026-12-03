@@ -68,6 +68,11 @@
                     "type": "integer",
                     "default": 1,
                     "description": "The number of chunks to split the Genomad database into when running searches. Increasing this value decreases memory usage at the expense of runtime."
+                },
+                "ncrna_chunk_size": {
+                    "type": "string",
+                    "default": "500M",
+                    "description": "Chunk size to split a metagenome assembly into for ncRNA search. Can be a raw number of bases, or use standard prefixes such as \"K\", \"M\", and \"G\"."
                 }
             }
         },

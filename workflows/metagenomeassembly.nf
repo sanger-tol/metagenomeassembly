@@ -93,6 +93,7 @@ workflow METAGENOMEASSEMBLY {
         BINNING_PREPARATION.out.filtered_bam,
         BINNING_PREPARATION.out.hic_pairs,
         ch_centrifuger_db,
+        ch_checkm2_db,
         val_binners,
     )
     ch_bins_fasta = BINNING.out.bins_fasta

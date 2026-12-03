@@ -1,15 +1,18 @@
-name: "comebin_runcomebin"
-description: Effective binning of metagenomic contigs using COntrastive Multi-viEw representation learning
+name: "comebinllmopt_comebinllmopt"
+description: |
+  COMEBin-LLMopt bins metagenomic contigs with contrastive multi-view representation learning.
+  It is a faster, more robust version of COMEBin v1.1.0 by Ziye Wang et al.,
+  improved with the help of an LLM coding agent and benchmarked against the original on fixed datasets.
 keywords:
   - metagenomics
   - binning
   - clustering
 tools:
   - "comebin":
-      description: "COMEBin allows effective binning of metagenomic contigs using COntrastive Multi-viEw representation learning"
-      homepage: "https://github.com/ziyewang/COMEBin"
-      documentation: "https://github.com/ziyewang/COMEBin"
-      tool_dev_url: "https://github.com/ziyewang/COMEBin"
+      description: "COMEBin-LLMopt allows effective binning of metagenomic contigs using COntrastive Multi-viEw representation learning"
+      homepage: "https://github.com/paulzierep/COMEBin-LLMopt"
+      documentation: "https://github.com/paulzierep/COMEBin-LLMopt"
+      tool_dev_url: "https://github.com/paulzierep/COMEBin-LLMopt"
       doi: "10.1038/s41467-023-44290-z"
       licence:
         - "GPL v3"
@@ -26,13 +29,25 @@ input:
         pattern: "*.{fa,fas,fasta,fna,fa.gz,fas.gz,fasta.gz,fna.gz}"
         ontologies:
           - edam: http://edamontology.org/format_1929
-    - bam:
+    - bam_or_bedgraph:
         type: file
         description: |
-          List of sorted bam files of reads mapped to the reference assembly. Not compatible with TSV input.
-        pattern: "*.bam"
+          List of sorted bam files of reads mapped to the reference assembly, or bedgraph coverage
+          files produced by "bedtools genomecov -bga -ibam sample.bam"
+        pattern: "*.{bam,bedgraph,bg}"
         ontologies:
-          - edam: http://edamontology.org/format_2572
+          - edam: http://edamontology.org/format_2572 # BAM
+          - edam: http://edamontology.org/format_3583 # BEDGRAPH
+  - - meta2:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - checkm2db:
+        type: file
+        description: CheckM2 reference database for marker gene detection and bin quality assessment
+        pattern: "*.dmnd"
+        ontologies: []
 output:
   bins:
     - - meta:
@@ -41,10 +56,10 @@ output:
       - ${prefix}/comebin_res_bins/*.fa.gz:
           type: file
           description: List of FASTA files of binned contigs
-          pattern: "*.fna.gz"
+          pattern: "*.fa.gz"
           ontologies:
             - edam: http://edamontology.org/format_1929
-            - edam: http://edamontology.org/format_3989
+            - edam: http://edamontology.org/format_3989 # GZIP format
   tsv:
     - - meta:
           type: map
@@ -55,7 +70,7 @@ output:
             TSV mapping the output clusters to contigs
           pattern: "*.tsv"
           ontologies:
-            - edam: http://edamontology.org/format_3475
+            - edam: http://edamontology.org/format_3475 # TSV
   log:
     - - meta:
           type: map
@@ -76,7 +91,8 @@ output:
           description: |
             NumPy array of the contig embeddings, rows in the order of `embedding_ids.txt`
           pattern: "*.npy"
-          ontologies: []
+          ontologies:
+            - edam: http://edamontology.org/format_4003 # NumPy format
   covembeddings:
     - - meta:
           type: map
@@ -86,7 +102,8 @@ output:
           description: |
             NumPy array of the coverage embeddings, rows in the order of `embedding_ids.txt`
           pattern: "*.npy"
-          ontologies: []
+          ontologies:
+            - edam: http://edamontology.org/format_4003 # NumPy format
   embedding_ids:
     - - meta:
           type: map
@@ -97,14 +114,24 @@ output:
             Contig identifiers, one per line, giving the row order of both embedding arrays
           pattern: "*.txt"
           ontologies: []
+  final_selection:
+    - - meta:
+          type: map
+          description: Groovy Map containing sample information. e.g. `[ id:'sample1' ]`
+      - ${prefix}/final_selection.txt:
+          type: file
+          description: |
+            Text file describing how the final bin set was chosen
+          pattern: "*.txt"
+          ontologies: []
   versions_comebin:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - comebin:
+      - comebin-llmopt:
           type: string
           description: The name of the tool
-      - "run_comebin.sh -V | sed 's/COMEBin version: //'":
+      - "comebin-llmopt -V | sed 's/COMEBin-LLMopt version: //; s/ (.*)//'":
           type: eval
           description: The expression to obtain the version of the tool
   versions_cuda:
@@ -114,7 +141,7 @@ output:
       - cuda:
           type: string
           description: The name of the runtime
-      - 'python -c "import torch; print(torch.version.cuda or ''no CUDA available'')"':
+      - python -c "import torch; print(torch.version.cuda or 'no CUDA available')":
           type: eval
           description: CUDA version bundled with the task's pytorch build, or `no CUDA available` on the non-GPU path
 topics:
@@ -122,10 +149,10 @@ topics:
     - - ${task.process}:
           type: string
           description: The name of the process
-      - comebin:
+      - comebin-llmopt:
           type: string
           description: The name of the tool
-      - "run_comebin.sh -V | sed 's/COMEBin version: //'":
+      - "comebin-llmopt -V | sed 's/COMEBin-LLMopt version: //; s/ (.*)//'":
           type: eval
           description: The expression to obtain the version of the tool
     - - ${task.process}:
@@ -134,7 +161,7 @@ topics:
       - cuda:
           type: string
           description: The name of the runtime
-      - 'python -c "import torch; print(torch.version.cuda or ''no CUDA available'')"':
+      - python -c "import torch; print(torch.version.cuda or 'no CUDA available')":
           type: eval
           description: CUDA version bundled with the task's pytorch build, or `no CUDA available` on the non-GPU path
 authors:
@@ -144,14 +171,14 @@ maintainers:
 containers:
   docker:
     linux/amd64:
-      name: community.wave.seqera.io/library/comebin_gzip_tar:818f10a274a0d480
-      build_id: bd-818f10a274a0d480_1
-      scan_id: sc-7379e2cc035e2988_1
+      name: community.wave.seqera.io/library/comebin-llmopt_gzip_tar:ef631f4fd52d31e3
+      build_id: bd-ef631f4fd52d31e3_1
+      scan_id: sc-9d58531125b46ba5_1
   singularity:
     linux/amd64:
-      name: oras://community.wave.seqera.io/library/comebin_gzip_tar:fbab2e380d827df7
-      build_id: bd-fbab2e380d827df7_1
-      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a7/a720950b3444c8a0d7a64618dac6864ea11e15ed25f24a522aa5ff3e5742c9ae/data
+      name: oras://community.wave.seqera.io/library/comebin-llmopt_gzip_tar:fe7aaaf7268b7f01
+      build_id: bd-fe7aaaf7268b7f01_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b7/b7563f28eb5a19550f3a5ed2d07edbaa73c7372b896910c5c0e961d828a72aee/data
   conda:
     linux/amd64:
-      lock_file: modules/nf-core/comebin/runcomebin/.conda-lock/linux_amd64-bd-818f10a274a0d480_1.txt
+      lock_file: modules/nf-core/comebinllmopt/comebinllmopt/.conda-lock/linux_amd64-bd-ef631f4fd52d31e3_1.txt
