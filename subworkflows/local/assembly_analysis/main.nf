@@ -47,11 +47,15 @@ workflow ASSEMBLY_ANALYSIS {
     //
     CHUNK_ASSEMBLY(ch_assemblies.map { meta, asm -> [meta + [single_end: true], asm] })
 
+    ch_chunked_assembly = CHUNK_ASSEMBLY.out.reads
+        .map { meta, asm -> [meta - meta.subMap("single_end"), asm] }
+        .transpose()
+
     //
     // Module: Predict tRNAs across an assembly chunk.
     //
     TRNASCANSE(
-        CHUNK_ASSEMBLY.out.reads.map { meta, asm -> [meta - meta.subMap("single_end"), asm] },
+        ch_chunked_assembly,
         true,
         false,
         true,
@@ -61,8 +65,7 @@ workflow ASSEMBLY_ANALYSIS {
     //
     // Module: Identify rRNA genes in the assembly using Infernal
     //
-    ch_infernal_input = CHUNK_ASSEMBLY.out.reads
-        .map { meta, asm -> [meta - meta.subMap("single_end"), asm] }
+    ch_infernal_input = ch_chunked_assembly
         .combine(ch_rfam_rrna_cm)
         .map { meta, assembly, cm -> [meta, cm, assembly] }
 
