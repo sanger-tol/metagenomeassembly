@@ -5,6 +5,9 @@
                 "CHECKM2_PREDICT": {
                     "checkm2": "1.1.0"
                 },
+                "CHUNK_ASSEMBLY": {
+                    "seqkit": "2.13.0"
+                },
                 "CMSEARCH_TO_GFF": {
                     "cmsearch_to_gff.py": "1.0.0"
                 },
@@ -62,25 +65,25 @@
                     "metabat2": 2.17
                 },
                 "METABINTOOLS_EXPORTCONTIG2BIN": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_EXPORTFASTA": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_IMPORTASM": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_IMPORTBINSET": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_MERGEANNOTATE": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_SUMMARISEBINS": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_SUMMARISEGROUPS": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "MINIMAP2_INDEX": {
                     "minimap2": "2.30-r1287"
@@ -124,15 +127,15 @@
                 "xyTesTing1/assembly/pyrodigal",
                 "xyTesTing1/assembly/pyrodigal/xyTesTing1.gff.gz",
                 "xyTesTing1/assembly/rrna",
-                "xyTesTing1/assembly/rrna/xyTesTing1.rrna.gff",
+                "xyTesTing1/assembly/rrna/xyTesTing1.rrna.0.gff",
                 "xyTesTing1/assembly/tiara",
                 "xyTesTing1/assembly/tiara/log_xyTesTing1.tiara.txt",
                 "xyTesTing1/assembly/tiara/xyTesTing1.tiara.txt",
                 "xyTesTing1/assembly/trnascanse",
-                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.gff",
-                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.log",
-                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.stats",
-                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.tsv",
+                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.0.gff",
+                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.0.log",
+                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.0.stats",
+                "xyTesTing1/assembly/trnascanse/xyTesTing1.trna.0.tsv",
                 "xyTesTing1/assembly/xyTesTing1_metamdbg.contigs.fasta.assembly_summary",
                 "xyTesTing1/binning",
                 "xyTesTing2",
@@ -338,15 +341,15 @@
                 "xyTesTing2/assembly/pyrodigal",
                 "xyTesTing2/assembly/pyrodigal/xyTesTing2.gff.gz",
                 "xyTesTing2/assembly/rrna",
-                "xyTesTing2/assembly/rrna/xyTesTing2.rrna.gff",
+                "xyTesTing2/assembly/rrna/xyTesTing2.rrna.0.gff",
                 "xyTesTing2/assembly/tiara",
                 "xyTesTing2/assembly/tiara/log_xyTesTing2.tiara.txt",
                 "xyTesTing2/assembly/tiara/xyTesTing2.tiara.txt",
                 "xyTesTing2/assembly/trnascanse",
-                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.gff",
-                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.log",
-                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.stats",
-                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.tsv",
+                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.0.gff",
+                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.0.log",
+                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.0.stats",
+                "xyTesTing2/assembly/trnascanse/xyTesTing2.trna.0.tsv",
                 "xyTesTing2/assembly/xyTesTing2.assembly_primary.fa.assembly_summary",
                 "xyTesTing2/assembly/xyTesTing2.assembly_primary.fa.gz",
                 "xyTesTing2/binning"
@@ -400,10 +403,10 @@
                 "xyTesTing2/binning/xyTesTing2_checkm2_report.tsv"
             ]
         ],
-        "timestamp": "2026-10-07T15:13:39.588289724",
+        "timestamp": "2026-12-07T16:10:36.726423534",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }

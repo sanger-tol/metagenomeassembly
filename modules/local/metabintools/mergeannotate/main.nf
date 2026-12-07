@@ -29,7 +29,7 @@ process METABINTOOLS_MERGEANNOTATE {
     def args6 = task.ext.args6 ?: ""
     def merge_cmd = "metabintools merge ${args} ${binsfiles}"
     def trna_gff_cmd = trna_gff ? "metabintools import annotation ${args2} ${trna_gff.collect { it -> "--gff ${it}" }.join(" ")}" : ""
-    def rrna_gff_cmd = rrna_gff ? "metabintools import annotation ${args3} -${rrna_gff.collect { it -> "--gff ${it}" }.join(" ")}" : ""
+    def rrna_gff_cmd = rrna_gff ? "metabintools import annotation ${args3} ${rrna_gff.collect { it -> "--gff ${it}" }.join(" ")}" : ""
     def depths_cmd = rrna_gff ? "metabintools import coverage ${args4} --coverage ${coverage_tsv}" : ""
     def quality_cmd = quality_tsv ? "metabintools import quality ${args5} --tool ${quality_tool} --quality ${quality_tsv}" : ""
     def taxonomy_cmd = taxonomy_tsv ? "metabintools import taxonomy ${args6} --tool ${taxonomy_tool} --taxonomy ${taxonomy_tsv}" : ""

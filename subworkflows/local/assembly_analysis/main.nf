@@ -48,7 +48,8 @@ workflow ASSEMBLY_ANALYSIS {
     CHUNK_ASSEMBLY(ch_assemblies.map { meta, asm -> [meta + [single_end: true], asm] })
 
     ch_chunked_assembly = CHUNK_ASSEMBLY.out.reads.flatMap { meta, chunked_asms ->
-        chunked_asms
+        def asm_list = chunked_asms instanceof List ? chunked_asms : [chunked_asms]
+        asm_list
             .withIndex()
             .collect { chunk, idx ->
                 [meta - meta.subMap("single_end") + [chunk_n: idx], chunk]
