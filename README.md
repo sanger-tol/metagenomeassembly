@@ -37,7 +37,7 @@ using PacBio HiFi data and (optionally) Hi-C Illumina data.
 - [MetaBat2](https://bitbucket.org/berkeleylab/metabat/src/master/)
 - [MaxBin2](https://sourceforge.net/projects/maxbin2/)
 - [VAMB](https://github.com/RasmussenLab/vamb) - taxVAMB mode is also supported, with contig classifications from [centrifuger](https://github.com/mourisl/centrifuger)
-- [COMEBIN](https://github.com/ziyewang/COMEBin)
+- [COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt)
 - [SemiBin2](https://github.com/BigDataBiology/SemiBin)
 - [Metator](https://github.com/koszullab/metaTOR/) (Hi-C binning)
 
