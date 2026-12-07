@@ -47,9 +47,13 @@ workflow ASSEMBLY_ANALYSIS {
     //
     CHUNK_ASSEMBLY(ch_assemblies.map { meta, asm -> [meta + [single_end: true], asm] })
 
-    ch_chunked_assembly = CHUNK_ASSEMBLY.out.reads
-        .map { meta, asm -> [meta - meta.subMap("single_end"), asm] }
-        .transpose()
+    ch_chunked_assembly = CHUNK_ASSEMBLY.out.reads.flatMap { meta, chunked_asms ->
+        chunked_asms
+            .withIndex()
+            .collect { chunk, idx ->
+                [meta - meta.subMap("single_end") + [chunk_n: idx], chunk]
+            }
+    }
 
     //
     // Module: Predict tRNAs across an assembly chunk.
@@ -85,9 +89,9 @@ workflow ASSEMBLY_ANALYSIS {
     tiara_classifications = TIARA_TIARA.out.classifications
     tiara_log             = TIARA_TIARA.out.log
     genomad_results       = GENOMAD_ENDTOEND.out.genomad_results
-    trna_tsv              = TRNASCANSE.out.tsv.groupTuple(by: 0)
-    trna_gff              = TRNASCANSE.out.gff.groupTuple(by: 0)
-    trna_log              = TRNASCANSE.out.log.groupTuple(by: 0)
-    trna_stats            = TRNASCANSE.out.stats.groupTuple(by: 0)
-    rrna_gff              = CMSEARCH_TO_GFF.out.gff.groupTuple(by: 0)
+    trna_tsv              = TRNASCANSE.out.tsv.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    trna_gff              = TRNASCANSE.out.gff.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    trna_log              = TRNASCANSE.out.log.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    trna_stats            = TRNASCANSE.out.stats.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    rrna_gff              = CMSEARCH_TO_GFF.out.gff.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
 }
