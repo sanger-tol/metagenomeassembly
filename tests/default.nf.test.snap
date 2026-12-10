@@ -11,11 +11,14 @@
                 "CHECKM2_PREDICT": {
                     "checkm2": "1.1.0"
                 },
+                "CHUNK_ASSEMBLY": {
+                    "seqkit": "2.13.0"
+                },
                 "CMSEARCH_TO_GFF": {
                     "cmsearch_to_gff.py": "1.0.0"
                 },
-                "COMEBIN_RUNCOMEBIN": {
-                    "comebin": "1.1.0",
+                "COMEBINLLMOPT_COMEBINLLMOPT": {
+                    "comebin-llmopt": "1.1.2",
                     "cuda": "no CUDA available"
                 },
                 "CONCATENATE_COVERM_GENOME": {
@@ -92,25 +95,25 @@
                     "metabat2": 2.17
                 },
                 "METABINTOOLS_EXPORTCONTIG2BIN": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_EXPORTFASTA": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_IMPORTASM": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_IMPORTBINSET": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_MERGEANNOTATE": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_SUMMARISEBINS": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METABINTOOLS_SUMMARISEGROUPS": {
-                    "metabintools": "0.4.0"
+                    "metabintools": "0.5.0"
                 },
                 "METATOR_PIPELINE": {
                     "find": "4.9.0",
@@ -384,15 +387,15 @@
                 "pyrodigal",
                 "pyrodigal/xyTesTing2.gff.gz",
                 "rrna",
-                "rrna/xyTesTing2.rrna.gff",
+                "rrna/xyTesTing2.rrna.0.gff",
                 "tiara",
                 "tiara/log_xyTesTing2.tiara.txt",
                 "tiara/xyTesTing2.tiara.txt",
                 "trnascanse",
-                "trnascanse/xyTesTing2.trna.gff",
-                "trnascanse/xyTesTing2.trna.log",
-                "trnascanse/xyTesTing2.trna.stats",
-                "trnascanse/xyTesTing2.trna.tsv",
+                "trnascanse/xyTesTing2.trna.0.gff",
+                "trnascanse/xyTesTing2.trna.0.log",
+                "trnascanse/xyTesTing2.trna.0.stats",
+                "trnascanse/xyTesTing2.trna.0.tsv",
                 "xyTesTing2.assembly_primary.fa.assembly_summary",
                 "xyTesTing2.assembly_primary.fa.gz"
             ],
@@ -407,6 +410,7 @@
                 "bins/comebin/xyTesTing2.comebin/covembeddings.npy",
                 "bins/comebin/xyTesTing2.comebin/embedding_ids.txt",
                 "bins/comebin/xyTesTing2.comebin/embeddings.npy",
+                "bins/comebin/xyTesTing2.comebin/final_selection.txt",
                 "bins/dastool/xyTesTing2.dastool_DASTool.log",
                 "bins/dastool/xyTesTing2.dastool_allBins.eval",
                 "bins/dastool/xyTesTing2.faa.archaea.scg",
@@ -442,10 +446,10 @@
                 "xyTesTing2_checkm2_report.tsv"
             ]
         ],
-        "timestamp": "2026-10-07T14:55:46.627863775",
+        "timestamp": "2026-12-07T15:53:28.586301573",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.6"
+            "nextflow": "26.10.7"
         }
     }
 }

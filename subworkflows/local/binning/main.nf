@@ -1,4 +1,4 @@
-include { COMEBIN_RUNCOMEBIN                       } from '../../../modules/nf-core/comebin/runcomebin'
+include { COMEBINLLMOPT_COMEBINLLMOPT              } from '../../../modules/nf-core/comebinllmopt/comebinllmopt/main'
 include { CONVERT_DEPTHS as CONVERT_DEPTHS_MAXBIN2 } from '../../../modules/local/convert_depths'
 include { MAXBIN2                                  } from '../../../modules/nf-core/maxbin2'
 include { METABAT2_METABAT2                        } from '../../../modules/nf-core/metabat2/metabat2'
@@ -20,6 +20,7 @@ workflow BINNING {
     ch_bams
     ch_hic_pairs
     ch_centrifuger_db
+    ch_checkm2db
     val_binners
 
     main:
@@ -102,21 +103,29 @@ workflow BINNING {
         //
         ch_comebin_input = ch_assemblies_individual
             .combine(ch_bam_individual, by: 0)
-            .map { meta, asm, bam -> [meta, asm, bam] }
+            .combine(ch_checkm2db)
+            .multiMap { meta, asm, bam, db_meta, db ->
+                comebin_input: [meta, asm, bam]
+                checkm2_db: db ? [db_meta, db] : [[], []]
+            }
 
-        COMEBIN_RUNCOMEBIN(ch_comebin_input)
-
-        ch_bins = ch_bins.mix(
-            COMEBIN_RUNCOMEBIN.out.bins.map { meta, fasta -> [meta + [binner: "comebin"], fasta] }
+        COMEBINLLMOPT_COMEBINLLMOPT(
+            ch_comebin_input.comebin_input,
+            ch_comebin_input.checkm2_db,
         )
 
-        ch_comebin_out = COMEBIN_RUNCOMEBIN.out.tsv
-            .join(COMEBIN_RUNCOMEBIN.out.log)
-            .join(COMEBIN_RUNCOMEBIN.out.embeddings)
-            .join(COMEBIN_RUNCOMEBIN.out.covembeddings)
-            .join(COMEBIN_RUNCOMEBIN.out.embedding_ids)
-            .map { meta, tsv, log, embeddings, covembeddings, embedding_ids ->
-                [meta + [binner: "comebin"], [tsv, log, embeddings, covembeddings, embedding_ids].findAll().flatten()]
+        ch_bins = ch_bins.mix(
+            COMEBINLLMOPT_COMEBINLLMOPT.out.bins.map { meta, fasta -> [meta + [binner: "comebin"], fasta] }
+        )
+
+        ch_comebin_out = COMEBINLLMOPT_COMEBINLLMOPT.out.tsv
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.log)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.embeddings)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.covembeddings)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.embedding_ids)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.final_selection)
+            .map { meta, tsv, log, embeddings, covembeddings, embedding_ids, final_selection ->
+                [meta + [binner: "comebin"], [tsv, log, embeddings, covembeddings, embedding_ids, final_selection].findAll().flatten()]
             }
 
         ch_binning_out = ch_binning_out.mix(ch_comebin_out)
