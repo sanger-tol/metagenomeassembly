@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | --------------------------- | -------------- | ------------ | ------------ |
 | comebin/runcomebin          | comebin        | 1.1.0        | -            |
 | comebinllmopt/comebinllmopt | comebin-llmopt | -            | 1.1.2        |
+| metabintools/*              | metabintools   | 0.4.0        | 0.6.0        |
 
 ## [2.0.0] - Pses eidia - [2026-10-09]
 
