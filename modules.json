@@ -7,7 +7,7 @@
                 "nf-core": {
                     "binette": {
                         "branch": "master",
-                        "git_sha": "37067b1a7b2fbac52c87b937556cd4df3f31c2e4",
+                        "git_sha": "30efc8f211043dee7b3c3ebc6c87cac00b44ffc4",
                         "installed_by": ["modules"]
                     },
                     "bwamem2/index": {

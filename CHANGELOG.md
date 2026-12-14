@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Inputs to tRNAScan-SE and Infernal are now chunked to reduce runtime. The size of the chunk can be controlled with `--ncrna_chunk_size`, with a default of 500Mb.
 - [COMEBin](https://github.com/ziyewang/COMEBin) has been replaced with [COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt), an LLM-optimised verison of COMEBin with a number of performance improvements and bug fixes. Of key note is that all temp files are now written to the work directory, and CheckM2 is used as a final QC step if the database is provided.
+- Binette is updated to 1.4.1, providing large performance improvements and reduced memory usage.
 
 ### `Changed`
 
@@ -20,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | module                      | tools          | old versions | new versions |
 | --------------------------- | -------------- | ------------ | ------------ |
+| binette                     | binette        | 1.2.1        | 1.4.1        |
 | comebin/runcomebin          | comebin        | 1.1.0        | -            |
 | comebinllmopt/comebinllmopt | comebin-llmopt | -            | 1.1.2        |
 | metabintools/*              | metabintools   | 0.4.0        | 0.6.0        |
