@@ -75,22 +75,22 @@
                     "infernal": "1.1.5"
                 },
                 "METABINTOOLS_EXPORTFASTA": {
-                    "metabintools": "0.5.0"
+                    "metabintools": "0.6.0"
                 },
                 "METABINTOOLS_IMPORTASM": {
-                    "metabintools": "0.5.0"
+                    "metabintools": "0.6.0"
                 },
                 "METABINTOOLS_IMPORTBINSET": {
-                    "metabintools": "0.5.0"
+                    "metabintools": "0.6.0"
                 },
                 "METABINTOOLS_MERGEANNOTATE": {
-                    "metabintools": "0.5.0"
+                    "metabintools": "0.6.0"
                 },
                 "METABINTOOLS_SUMMARISEBINS": {
-                    "metabintools": "0.5.0"
+                    "metabintools": "0.6.0"
                 },
                 "METABINTOOLS_SUMMARISEGROUPS": {
-                    "metabintools": "0.5.0"
+                    "metabintools": "0.6.0"
                 },
                 "METAMDBG_ASM": {
                     "metamdbg": 1.4
