@@ -2,4 +2,4 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - metabintools==0.6.0
+  - metabintools==0.8.0

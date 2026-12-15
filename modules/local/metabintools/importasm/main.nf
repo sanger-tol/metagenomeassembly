@@ -4,8 +4,8 @@ process METABINTOOLS_IMPORTASM {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c2/c2d767e930aedaaf065b58474ccac0e15b862207f53e8764cd8bf2572b5fc5a6/data'
-        : 'community.wave.seqera.io/library/metabintools:0.6.0--3d63a7403f2d3367'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5e/5e386d1d7ca480a6d23d027430d81feb0dbf1f27272491322cda0ee00f154aa3/data'
+        : 'community.wave.seqera.io/library/metabintools:0.8.0--b167fa8cd6a12866'}"
 
     input:
     tuple val(meta), path(assembly)
