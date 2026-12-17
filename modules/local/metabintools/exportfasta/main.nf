@@ -4,8 +4,8 @@ process METABINTOOLS_EXPORTFASTA {
 
     conda "${moduleDir}/environment.yml"
     container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/e3/e3a2adb7abed4237d28f2a25fdb019acacef6b5d918ad1f1e96c862644809bdc/data'
-        : 'community.wave.seqera.io/library/metabintools:0.4.0--e849d6679cb24725'}"
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/5e/5e386d1d7ca480a6d23d027430d81feb0dbf1f27272491322cda0ee00f154aa3/data'
+        : 'community.wave.seqera.io/library/metabintools:0.8.0--b167fa8cd6a12866'}"
 
     input:
     tuple val(meta), path(binsfile)

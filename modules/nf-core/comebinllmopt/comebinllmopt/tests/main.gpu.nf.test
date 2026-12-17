@@ -1,14 +1,14 @@
 nextflow_process {
 
-    name "Test Process COMEBIN_RUNCOMEBIN (GPU)"
+    name "Test Process COMEBINLLMOPT_COMEBINLLMOPT (GPU)"
     script "../main.nf"
-    process "COMEBIN_RUNCOMEBIN"
+    process "COMEBINLLMOPT_COMEBINLLMOPT"
 
     tag "gpu"
     tag "modules"
     tag "modules_nfcore"
-    tag "comebin"
-    tag "comebin/runcomebin"
+    tag "comebinllmopt"
+    tag "comebinllmopt/comebinllmopt"
 
     test("metagenome - binning - gpu") {
 
@@ -23,6 +23,7 @@ nextflow_process {
                     file(params.modules_testdata_base_path + "genomics/prokaryotes/metagenome/binning/contigs.fasta.gz", checkIfExists: true),
                     file(params.modules_testdata_base_path + "genomics/prokaryotes/metagenome/binning/s1.sorted.bam", checkIfExists: true),
                 ])
+                input[1] = [[],[]]
                 """
             }
         }

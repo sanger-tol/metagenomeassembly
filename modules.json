@@ -7,7 +7,7 @@
                 "nf-core": {
                     "binette": {
                         "branch": "master",
-                        "git_sha": "37067b1a7b2fbac52c87b937556cd4df3f31c2e4",
+                        "git_sha": "30efc8f211043dee7b3c3ebc6c87cac00b44ffc4",
                         "installed_by": ["modules"]
                     },
                     "bwamem2/index": {
@@ -25,9 +25,9 @@
                         "git_sha": "deb8254027c27a9e505befc68ab449db1f3dadef",
                         "installed_by": ["modules"]
                     },
-                    "comebin/runcomebin": {
+                    "comebinllmopt/comebinllmopt": {
                         "branch": "master",
-                        "git_sha": "974db4cfc4dfe066c896a3a1af35dfa37eeec7a7",
+                        "git_sha": "a342ffe191dfabbd1e0650f06c3b44ee767581be",
                         "installed_by": ["modules"]
                     },
                     "coverm/contig": {

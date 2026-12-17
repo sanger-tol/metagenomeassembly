@@ -26,7 +26,11 @@
 
   > Chklovski, A., Parks, D.H., Woodcroft, B.J., Tyson, G.W., 2023. CheckM2: a rapid, scalable and accurate tool for assessing microbial genome quality using machine learning. Nat Methods 20, 1203–1212. https://doi.org/10.1038/s41592-023-01940-w
 
-- [ComeBin](https://github.com/ziyewang/COMEBin)
+- [COMEBIN-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt)
+
+  An LLM-optimised fork of COMEBin. Please cite the original COMEBin paper below as well as the COMEBin-LLMopt GitHub repository:
+
+  > P. Zierep, 2026. paulzierep/COMEBin-LLMopt. https://github.com/paulzierep/COMEBin-LLMopt
 
   > Wang, Z., You, R., Han, H. et al. Effective binning of metagenomic contigs using contrastive multi-view representation learning. Nat Commun 15, 585 (2024). https://doi.org/10.1038/s41467-023-44290-z
 

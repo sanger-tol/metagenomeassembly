@@ -93,6 +93,7 @@ workflow METAGENOMEASSEMBLY {
         BINNING_PREPARATION.out.filtered_bam,
         BINNING_PREPARATION.out.hic_pairs,
         ch_centrifuger_db,
+        ch_checkm2_db,
         val_binners,
     )
     ch_bins_fasta = BINNING.out.bins_fasta
@@ -146,7 +147,15 @@ workflow METAGENOMEASSEMBLY {
         .join(BIN_QC.out.checkm2_tsv, by: 0, remainder: true)
         .join(BIN_TAXONOMY.out.gtdb_ncbi_tsv, by: 0, remainder: true)
         .map { meta, binsfiles, trna, rrna, depths, checkm2, tax ->
-            [meta, binsfiles, trna, rrna, depths, checkm2 ?: [], tax ?: []]
+            [
+                meta,
+                binsfiles.sort { f -> f.getName() },
+                trna.sort { f -> f.getName() },
+                rrna.sort { f -> f.getName() },
+                depths,
+                checkm2 ?: [],
+                tax ?: [],
+            ]
         }
 
     METABINTOOLS_MERGEANNOTATE(

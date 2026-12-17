@@ -1,9 +1,10 @@
-include { CMSEARCH_TO_GFF   } from '../../../modules/local/cmsearch_to_gff'
-include { GENOMAD_ENDTOEND  } from '../../../modules/nf-core/genomad/endtoend'
-include { GFASTATS          } from '../../../modules/nf-core/gfastats'
-include { INFERNAL_CMSEARCH } from '../../../modules/nf-core/infernal/cmsearch'
-include { TRNASCANSE        } from '../../../modules/nf-core/trnascanse'
-include { TIARA_TIARA       } from '../../../modules/nf-core/tiara/tiara'
+include { CMSEARCH_TO_GFF                 } from '../../../modules/local/cmsearch_to_gff'
+include { GENOMAD_ENDTOEND                } from '../../../modules/nf-core/genomad/endtoend'
+include { GFASTATS                        } from '../../../modules/nf-core/gfastats'
+include { INFERNAL_CMSEARCH               } from '../../../modules/nf-core/infernal/cmsearch'
+include { TRNASCANSE                      } from '../../../modules/nf-core/trnascanse'
+include { TIARA_TIARA                     } from '../../../modules/nf-core/tiara/tiara'
+include { SEQKIT_SPLIT2 as CHUNK_ASSEMBLY } from '../../../modules/nf-core/seqkit/split2'
 
 workflow ASSEMBLY_ANALYSIS {
     take:
@@ -41,10 +42,25 @@ workflow ASSEMBLY_ANALYSIS {
     )
 
     //
-    // Module: Predict tRNAs across a whole assembly
+    // Module: chunk assemblies for covariance model searching to allow parallelism and speed groupKey
+    // searches.
+    //
+    CHUNK_ASSEMBLY(ch_assemblies.map { meta, asm -> [meta + [single_end: true], asm] })
+
+    ch_chunked_assembly = CHUNK_ASSEMBLY.out.reads.flatMap { meta, chunked_asms ->
+        def asm_list = chunked_asms instanceof List ? chunked_asms : [chunked_asms]
+        asm_list
+            .withIndex()
+            .collect { chunk, idx ->
+                [meta - meta.subMap("single_end") + [chunk_n: idx], chunk]
+            }
+    }
+
+    //
+    // Module: Predict tRNAs across an assembly chunk.
     //
     TRNASCANSE(
-        ch_assemblies,
+        ch_chunked_assembly,
         true,
         false,
         true,
@@ -54,7 +70,7 @@ workflow ASSEMBLY_ANALYSIS {
     //
     // Module: Identify rRNA genes in the assembly using Infernal
     //
-    ch_infernal_input = ch_assemblies
+    ch_infernal_input = ch_chunked_assembly
         .combine(ch_rfam_rrna_cm)
         .map { meta, assembly, cm -> [meta, cm, assembly] }
 
@@ -74,9 +90,9 @@ workflow ASSEMBLY_ANALYSIS {
     tiara_classifications = TIARA_TIARA.out.classifications
     tiara_log             = TIARA_TIARA.out.log
     genomad_results       = GENOMAD_ENDTOEND.out.genomad_results
-    trna_tsv              = TRNASCANSE.out.tsv
-    trna_gff              = TRNASCANSE.out.gff
-    trna_log              = TRNASCANSE.out.log
-    trna_stats            = TRNASCANSE.out.stats
-    rrna_gff              = CMSEARCH_TO_GFF.out.gff
+    trna_tsv              = TRNASCANSE.out.tsv.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    trna_gff              = TRNASCANSE.out.gff.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    trna_log              = TRNASCANSE.out.log.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    trna_stats            = TRNASCANSE.out.stats.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
+    rrna_gff              = CMSEARCH_TO_GFF.out.gff.map { m, f -> [m - m.subMap("chunk_n"), f] }.groupTuple(by: 0)
 }

@@ -1,19 +1,18 @@
-process COMEBIN_RUNCOMEBIN {
+process COMEBINLLMOPT_COMEBINLLMOPT {
     tag "${meta.id}"
     label 'process_high'
     label 'process_gpu'
 
     conda "${task.accelerator ? "${moduleDir}/environment.gpu.yml" : "${moduleDir}/environment.yml"}"
-    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
-        ? (task.accelerator
-            ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/83/837a399f5215e942721f2c5d6923dffb322ec6a8eca2448b6969e65203df7dc3/data'
-            : 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a7/a720950b3444c8a0d7a64618dac6864ea11e15ed25f24a522aa5ff3e5742c9ae/data')
-        : (task.accelerator
-            ? 'community.wave.seqera.io/library/comebin_gzip_tar_pytorch-gpu_cuda-version:428cfb7253d68f98'
-            : 'community.wave.seqera.io/library/comebin_gzip_tar:818f10a274a0d480')}"
+    container "${task.accelerator
+        ? 'quay.io/nf-core/comebin-llmopt:1.1.2-c0'
+        : (workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+            ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b7/b7563f28eb5a19550f3a5ed2d07edbaa73c7372b896910c5c0e961d828a72aee/data'
+            : 'community.wave.seqera.io/library/comebin-llmopt_gzip_tar:ef631f4fd52d31e3')}"
 
     input:
-    tuple val(meta), path(assembly), path(bam, stageAs: "bam/*")
+    tuple val(meta), path(assembly), path(bam_or_bedgraph, stageAs: "bam/*")
+    tuple val(meta2), path(checkm2db)
 
     output:
     tuple val(meta), path("${prefix}/comebin_res_bins/*.fa.gz"), emit: bins
@@ -22,7 +21,8 @@ process COMEBIN_RUNCOMEBIN {
     tuple val(meta), path("${prefix}/embeddings.npy"), emit: embeddings
     tuple val(meta), path("${prefix}/covembeddings.npy"), emit: covembeddings
     tuple val(meta), path("${prefix}/embedding_ids.txt"), emit: embedding_ids
-    tuple val("${task.process}"), val('comebin'), eval("run_comebin.sh -V | sed 's/COMEBin version: //'"), topic: versions, emit: versions_comebin
+    tuple val(meta), path("${prefix}/final_selection.txt"), emit: final_selection
+    tuple val("${task.process}"), val('comebin-llmopt'), eval("comebin-llmopt -V | sed 's/COMEBin-LLMopt version: //; s/ (.*)//'"), topic: versions, emit: versions_comebin
     tuple val("${task.process}"), val('cuda'), eval('python -c "import torch; print(torch.version.cuda or \'no CUDA available\')"'), topic: versions, emit: versions_cuda
 
     when:
@@ -32,18 +32,22 @@ process COMEBIN_RUNCOMEBIN {
     def args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}"
     def device = task.accelerator ? 'cuda' : 'cpu'
-    def clean_assembly = assembly.toString() - ~/\.gz$/
-    // ISSUE: temporary files will be generated in the directory of the assembly file, following links, copying prevents that
-    def setup_contigs = assembly.toString() == clean_assembly ? "cat ${assembly} > local_assembly.fasta" : "zcat ${assembly} > local_assembly.fasta"
+    def checkm2db_arg = checkm2db ? "-D ${checkm2db}" : ""
     """
-    ${setup_contigs}
+    ## We are currently using pytorch 2.12.0 - it tries to get the username to create a
+    ## tmpdir which is not available under docker: https://github.com/pytorch/pytorch/issues/140765
+    ##
+    ## Can be removed once this builds with a newer version!
+    export TORCHINDUCTOR_CACHE_DIR=\$PWD/tmp/torchinductor_comebin/
 
-    run_comebin.sh \\
+    comebin-llmopt \\
         -t ${task.cpus} \\
         -d ${device} \\
-        -a local_assembly.fasta \\
+        -a ${assembly} \\
         -p bam/ \\
         -o . \\
+        -T tmp/ \\
+        ${checkm2db_arg} \\
         ${args}
 
     mv comebin_res ${prefix}
@@ -54,9 +58,6 @@ process COMEBIN_RUNCOMEBIN {
     for filename in ${prefix}/comebin_res_bins/*.fa.gz; do
         mv "\${filename}" "${prefix}/comebin_res_bins/${prefix}.\$(basename \${filename})"
     done
-
-    # clean up
-    rm local_assembly.fasta
     """
 
     stub:
@@ -72,5 +73,6 @@ process COMEBIN_RUNCOMEBIN {
     touch ${prefix}/embeddings.npy
     touch ${prefix}/covembeddings.npy
     touch ${prefix}/embedding_ids.txt
+    touch ${prefix}/final_selection.txt
     """
 }
